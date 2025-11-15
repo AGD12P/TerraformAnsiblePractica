@@ -1,0 +1,18 @@
+plugin: amazon.aws.aws_ec2
+regions:
+  - us-east-1
+keyed_groups:
+  - key: tags.role
+    prefix: role
+filters:
+  instance-state-name: running
+#  tag:Name: AlfWeb
+#  tag:Name: Alfdb
+compose:
+  ansible_host: public-ip-address
+#  ansible_host: "{{ public_ip_address if public_ip_address is defined else None }}"
+#  #  ansible_host: "{{ public_ip_address | default(private_ip_address) }}"
+aws_shared_credentials_file: /home/vagrant/terraform_practica/credentials
+vars:
+  ansible_ssh_private_key_file: /home/vagrant/terraform_practica/my-key
+cache: false
